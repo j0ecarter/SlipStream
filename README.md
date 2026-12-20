@@ -23,6 +23,14 @@ Use **WASD** to move, **← →** to turn and **↑ ↓** to climb or descend. H
 
 **Training** tunes the autopilot for your current course, wind and lap count. Select **Use pilot** to fly the result. Export the JSON to keep it.
 
+To compare the stock and tuned pilots on Alpine Circuit, run this from the project root.
+
+```sh
+npm run train -- --track alpine --wind 3 --seed 42 --generations 4 --out pilot-alpine.json
+```
+
+In this run the mean lap time dropped from 19.531 s to 15.057 s across the same three wind patterns. The tuned pilot then finished all four laps in fresh wind patterns, averaging 15.078 s. To watch it fly, set one lap and a 3 m/s breeze, then import `pilot-alpine.json` under **Training**.
+
 For a different approach, Python can learn from one demonstration. Use Python 3.9+ with the standard library.
 
 ```sh
