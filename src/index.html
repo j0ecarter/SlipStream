@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Slipstream · FPV Racing Simulator</title>
+    <!--CSS-->
+    <!--CREDITS-->
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-label="Slipstream">
+        <svg viewBox="0 0 52 32" width="43" height="30" aria-hidden="true">
+          <path d="M0 28 14 4h10L10 28zm15 0L29 4h10L25 28zm15 0L44 4h8L38 28z" fill="currentColor" />
+        </svg>
+        <span>Slipstream</span>
+      </div>
+      <nav aria-label="Workspace">
+        <button id="fly" aria-label="Simulator" aria-current="page">
+          <i data-icon="flight"></i>
+          Simulator
+        </button>
+        <button id="train" aria-label="Training">
+          <i data-icon="training"></i>
+          Training
+        </button>
+        <button id="logs" aria-label="Flight log">
+          <i data-icon="log"></i>
+          Flight log
+        </button>
+      </nav>
+      <div class="actions">
+        <button id="keys" title="Controls and help (?)" aria-label="Controls and help">
+          <i data-icon="keyboard" data-size="21"></i>
+          <span>Controls</span>
+        </button>
+        <span class="break"></span>
+        <button id="sound" title="Enable sound" aria-label="Enable sound" aria-pressed="false">
+          <i data-icon="mute" data-size="20"></i>
+        </button>
+        <button id="full" title="Full screen (F)" aria-label="Full screen">
+          <i data-icon="expand" data-size="20"></i>
+        </button>
+      </div>
+    </header>
+    <main id="view">
+      <canvas id="sim" aria-label="3D drone racing course"></canvas>
+      <div class="shade"></div>
+      <div class="course">
+        <div class="overline">
+          <span class="live"></span>
+          <span id="status">Ready</span>
+          <b></b>
+          <span id="difficulty">Easy</span>
+        </div>
+        <button id="track" title="Change course">
+          <span>Alpine Circuit</span>
+          <i data-icon="down" data-size="24"></i>
+        </button>
+        <div class="progress">
+          <span>
+            Lap
+            <b id="lap">1 / 1</b>
+          </span>
+          <em></em>
+          <span>
+            Gate
+            <b id="gate">01 / 08</b>
+          </span>
+        </div>
+      </div>
+      <canvas
+        id="map"
+        width="468"
+        height="344"
+        aria-label="Overhead circuit, active gate and aircraft location"
+      ></canvas>
+      <div id="marker" hidden>
+        <div id="distance"></div>
+        <svg width="22" height="12" viewBox="0 0 22 12"><path d="M1 1h20L11 11Z" fill="currentColor" /></svg>
+      </div>
+      <div id="headingCue" hidden></div>
+      <div id="toast" role="status" hidden></div>
+      <div id="instruments">
+        <div class="telemetry">
+          <div>
+            <small>
+              <i data-icon="speed"></i>
+              Speed
+            </small>
+            <strong id="speed">0.0</strong>
+            <span>km/h</span>
+          </div>
+          <em></em>
+          <div>
+            <small>
+              <i data-icon="height"></i>
+              Altitude
+            </small>
+            <strong id="altitude">1.8</strong>
+            <span>m</span>
+          </div>
+        </div>
+        <div id="cameras" role="group" aria-label="Camera">
+          <button data-view="Chase" aria-pressed="true">Chase</button>
+          <button data-view="FPV" aria-pressed="false">FPV</button>
+          <button data-view="Orbit" aria-pressed="false">Orbit</button>
+        </div>
+        <div class="clock">
+          <small>
+            <i data-icon="timer"></i>
+            Flight time
+          </small>
+          <div id="time">
+            00:00
+            <span>.000</span>
+          </div>
+          <div class="best">
+            <i data-icon="trophy" data-size="14"></i>
+            Best
+            <b id="best">--:--.---</b>
+          </div>
+        </div>
+      </div>
+      <div id="sticks" hidden>
+        <div data-stick="left"><span></span></div>
+        <div data-stick="right"><span></span></div>
+      </div>
+      <div id="loading">
+        <div class="spin"></div>
+        <strong>Preparing the circuit…</strong>
+        <noscript>Enable JavaScript to start the simulator.</noscript>
+      </div>
+    </main>
+    <footer>
+      <div class="field" id="modeField">
+        <label>Pilot</label>
+        <div class="switch" role="group" aria-label="Pilot">
+          <button id="auto" aria-pressed="true">
+            <i data-icon="auto"></i>
+            <span>Autopilot</span>
+          </button>
+          <button id="manual" aria-pressed="false">
+            <i data-icon="manual"></i>
+            Manual
+          </button>
+        </div>
+      </div>
+      <div class="field" id="lapField">
+        <label for="less">Laps</label>
+        <div class="stepper">
+          <button id="less" aria-label="Fewer laps" disabled><i data-icon="minus" data-size="16"></i></button>
+          <b id="laps">1</b>
+          <button id="more" aria-label="More laps"><i data-icon="plus" data-size="16"></i></button>
+        </div>
+      </div>
+      <div class="field" id="windField">
+        <label for="wind">Wind</label>
+        <div class="select">
+          <i data-icon="wind" data-size="20"></i>
+          <select id="wind" aria-label="Wind speed">
+            <option value="0">Calm · 0 m/s</option>
+            <option value="3">Breeze · 3 m/s</option>
+            <option value="6">Gusts · 6 m/s</option>
+          </select>
+          <i data-icon="down" data-size="16"></i>
+        </div>
+      </div>
+      <div id="runInfo" hidden></div>
+      <div id="replayControls" hidden>
+        <button id="leaveReplay">Exit replay</button>
+        <input type="range" id="scrub" aria-label="Replay time" min="0" max="1" step="0.01" value="0" />
+      </div>
+      <div class="startActions">
+        <button id="reset" title="Reset flight (R)" aria-label="Reset flight" hidden>
+          <i data-icon="reset" data-size="21"></i>
+        </button>
+        <button id="launch" class="primary" disabled>
+          <i data-icon="play"></i>
+          <span>Start flight</span>
+          <kbd>Space</kbd>
+        </button>
+      </div>
+    </footer>
+    <dialog id="panel" aria-labelledby="title"><div id="content"></div></dialog>
+    <!--JS-->
+  </body>
+</html>

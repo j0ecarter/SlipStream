@@ -1,0 +1,8 @@
+node_modules/
+Slipstream.html
+__pycache__/
+*.pyc
+.DS_Store
+*.csv
+imitation.json
+pilot-*.json
